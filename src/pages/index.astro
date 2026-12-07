@@ -8,16 +8,62 @@ import Skill from "../components/Skill.astro";
 import data from "../data/cv_esp.ts";
 ---
 
-<Layout title={`${data.name} | ${data.about}`}>
-    <main
-        class="container relative mx-auto scroll-my-12 overflow-auto p-4 print:p-12 md:p-16"
-    >
-        <section class="mx-auto w-full max-w-2xl space-y-8 print:space-y-6">
-            <Hero data={data} />
-            {data.sumary ? <About sumary={data.sumary} /> : null}
-            {data.experiences ? <Experience experiences={data.experiences} /> : null}
-            {data.educations ? <Education educations={data.educations} /> : null}
-            {data.skills ? <Skill skills={data.skills} /> : null}
-        </section>
+<Layout title={`${data.name} | Currículum`} description={data.about}>
+    <main class="resume-page">
+        <a class="skip-link" href="#main-content">Saltar al contenido</a>
+        <div class="resume-shell">
+            <header class="topbar">
+                <a class="brand" href="#main-content" aria-label="Ir al inicio">
+                    <span class="brand-mark" aria-hidden="true">RS</span>
+                    <span>Currículum</span>
+                </a>
+                <button
+                    class="theme-toggle"
+                    type="button"
+                    data-theme-toggle
+                    aria-label="Activar modo oscuro"
+                    aria-pressed="false"
+                >
+                    <svg
+                        class="theme-icon theme-icon--moon"
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+                    </svg>
+                    <svg
+                        class="theme-icon theme-icon--sun"
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                    </svg>
+                    <span class="theme-toggle-label" data-theme-label
+                    >Modo oscuro</span>
+                </button>
+            </header>
+            <div class="resume-content" id="main-content">
+                <Hero data={data} />
+                {data.sumary ? <About sumary={data.sumary} /> : null}
+                {data.experiences.length > 0 ? (
+                    <Experience experiences={data.experiences} />
+                ) : null}
+                {data.educations.length > 0 ? (
+                    <Education educations={data.educations} />
+                ) : null}
+                {data.skills.length > 0 ? <Skill skills={data.skills} /> : null}
+            </div>
+        </div>
     </main>
 </Layout>

@@ -10,7 +10,7 @@ export interface CV {
     skills: Skill[];
 }
 
-interface Contact {
+export interface Contact {
     email: string;
     socials: Social[];
     tel: string;
@@ -37,7 +37,7 @@ export interface Education {
     url: string;
 }
 
-interface Experience {
+export interface Experience {
     endDate?: string;
     highlights: string[];
     name: string;
@@ -47,6 +47,6 @@ interface Experience {
     url?: string;
 }
 
-interface Skill {
+export interface Skill {
     name: string;
 }

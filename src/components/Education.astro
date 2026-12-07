@@ -9,11 +9,11 @@ type Props = {
 const { educations }: Props = Astro.props;
 ---
 
-<section class="flex min-h-0 flex-col gap-y-3">
-    <h2 class="text-xl font-bold">Educación</h2>
-    {
-        educations.map(({ area, endDate, startDate, institution, url }) => {
-            return (
+<section class="resume-section" id="educacion">
+    <h2 class="section-title">Educación</h2>
+    <div class="entry-list">
+        {
+            educations.map(({ area, endDate, startDate, institution, url }) => (
                 <CardDetailed
                     title={institution}
                     summary={area}
@@ -21,7 +21,7 @@ const { educations }: Props = Astro.props;
                     endDate={endDate}
                     url={url}
                 />
-            );
-        })
-    }
+            ))
+        }
+    </div>
 </section>

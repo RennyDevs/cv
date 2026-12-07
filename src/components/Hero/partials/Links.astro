@@ -10,31 +10,30 @@ interface Props {
 const { contact } = Astro.props;
 ---
 
-<div
-    class="flex gap-x-1 pt-1 font-mono text-sm text-muted-foreground print:hidden"
->
+<nav class="contact-links" aria-label="Información de contacto">
     {
         contact.email ? (
-            <Link href={`mailto:${contact.email}`}>
-                <title>{contact.email}</title>
+            <Link href={`mailto:${contact.email}`} label={`Enviar correo a ${contact.email}`}>
                 <MailIcon />
             </Link>
         ) : null
     }
     {
         contact.tel ? (
-            <Link href={`tel:${contact.tel}`}>
-                <title>{contact.tel}</title>
+            <Link href={`tel:${contact.tel}`} label={`Llamar a ${contact.tel}`}>
                 <PhoneIcon />
             </Link>
         ) : null
     }
     {
-        contact.socials.map((s) => (
-            <Link href={s.url} target="_blank">
-                <title>{s.name}</title>
-                {s.name == "GitHub" && <GitHubLogo />}
+        contact.socials.map((social) => (
+            <Link
+                href={social.url}
+                label={`Visitar perfil de ${social.name}`}
+                target="_blank"
+            >
+                {social.name === "GitHub" ? <GitHubLogo /> : social.name}
             </Link>
         ))
     }
-</div>
+</nav>

@@ -4,8 +4,6 @@ import Section from "./Partials/Section.astro";
 const { sumary } = Astro.props;
 ---
 
-<Section name="Sobre mí">
-    <p class="text-pretty font-mono text-sm text-gray-600">
-        {sumary}
-    </p>
+<Section name="Sobre mí" id="sobre-mi">
+    <p class="about-copy">{sumary}</p>
 </Section>

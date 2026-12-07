@@ -1,16 +1,19 @@
 ---
 interface Props {
     href: string;
+    label: string;
     target?: string;
 }
 
-const { href, target } = Astro.props;
+const { href, label, target } = Astro.props;
 ---
 
 <a
-    class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground size-8"
+    class="icon-link"
     href={href}
+    aria-label={label}
     target={target}
+    rel={target === "_blank" ? "noopener noreferrer" : undefined}
 >
     <slot />
 </a>

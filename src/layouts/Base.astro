@@ -2,35 +2,68 @@
 import "../styles/global.css";
 
 interface Props {
+    description?: string;
     title?: string;
 }
 
-const { title } = Astro.props;
+const { description, title } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="es">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="generator" content={Astro.generator} />
-        <!-- <meta name="description" content={summary} /> -->
-        <!-- <meta property="og:url" content={url} /> -->
-        <!-- <meta property="og:type" content="website" /> -->
-        <!-- <meta property="og:title" content={title} /> -->
-        <!-- <meta property="og:description" content={summary} /> -->
-        <!-- <meta property="og:image" content="" /> -->
-        <!-- <meta name="twitter:card" content="summary_large_image" /> -->
-        <!-- <meta property="twitter:domain" content={url.split("//")[1] ?? ""} /> -->
-        <!-- <meta property="twitter:url" content={url} /> -->
-        <!-- <meta name="twitter:title" content={title} /> -->
-        <!-- <meta name="twitter:description" content={summary} /> -->
-        <!-- <meta name="twitter:image" content="" /> -->
+        {description ? <meta name="description" content={description} /> : null}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <!-- <link rel="preload" as="image" href={image} /> -->
         <title>{title}</title>
+        <script is:inline>
+            const savedTheme = localStorage.getItem("theme");
+            const prefersDark = window.matchMedia(
+                "(prefers-color-scheme: dark)",
+            ).matches;
+            document.documentElement.dataset.theme =
+                savedTheme ?? (prefersDark ? "dark" : "light");
+        </script>
     </head>
     <body>
         <slot />
+        <script>
+            const themeToggle = document.querySelector<HTMLButtonElement>(
+                "[data-theme-toggle]",
+            );
+
+            if (themeToggle) {
+                const updateThemeButton = () => {
+                    const isDark =
+                        document.documentElement.dataset.theme === "dark";
+                    themeToggle.setAttribute("aria-pressed", String(isDark));
+                    themeToggle.setAttribute(
+                        "aria-label",
+                        isDark ? "Activar modo claro" : "Activar modo oscuro",
+                    );
+                    const label = themeToggle.querySelector(
+                        "[data-theme-label]",
+                    );
+                    if (label) {
+                        label.textContent = isDark
+                            ? "Modo claro"
+                            : "Modo oscuro";
+                    }
+                };
+
+                updateThemeButton();
+                themeToggle.addEventListener("click", () => {
+                    const nextTheme =
+                        document.documentElement.dataset.theme === "dark"
+                            ? "light"
+                            : "dark";
+                    document.documentElement.dataset.theme = nextTheme;
+                    localStorage.setItem("theme", nextTheme);
+                    updateThemeButton();
+                });
+            }
+        </script>
     </body>
 </html>
