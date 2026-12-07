@@ -43,3 +43,16 @@ const { contact } = Astro.props;
         ))
     }
 </nav>
+
+<div class="print-contact-links" aria-label="Información de contacto para impresión">
+    {contact.email ? <p><strong>Correo:</strong> {contact.email}</p> : null}
+    {contact.tel ? <p><strong>Teléfono:</strong> {contact.tel}</p> : null}
+    {
+        contact.socials.map((social) => (
+            <p>
+                <strong>{social.name}:</strong>{" "}
+                <span class="print-url">{social.url}</span>
+            </p>
+        ))
+    }
+</div>

@@ -271,6 +271,14 @@ button:focus-visible {
   margin-top: 1rem;
 }
 
+.print-contact-links {
+  display: none;
+}
+
+.print-url {
+  display: none;
+}
+
 .icon-link {
   display: inline-flex;
   width: 2.5rem;
@@ -495,6 +503,11 @@ button:focus-visible {
 }
 
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+  }
+
   :root {
     color-scheme: light;
     --page: #ffffff;
@@ -512,6 +525,7 @@ button:focus-visible {
 
   body {
     background: white;
+    font-size: 9pt;
   }
 
   .resume-page {
@@ -532,11 +546,140 @@ button:focus-visible {
   }
 
   .resume-content {
-    gap: 1.25rem;
+    gap: 3mm;
     padding: 0;
   }
 
+  .hero {
+    grid-template-columns: 26mm minmax(0, 1fr);
+    gap: 5mm;
+  }
+
+  .avatar {
+    width: 26mm;
+    border-radius: 3mm;
+  }
+
+  .eyebrow {
+    margin-bottom: 1mm;
+    font-size: 7pt;
+  }
+
+  .hero-name {
+    font-size: 21pt;
+  }
+
+  .hero-summary {
+    margin-top: 2mm;
+    font-size: 8.5pt;
+    line-height: 1.45;
+  }
+
+  .location-link {
+    display: block;
+    margin-top: 1.5mm;
+    font-size: 8pt;
+  }
+
+  .location-link svg {
+    display: inline-block;
+  }
+
+  .location-link .print-url {
+    display: block;
+  }
+
+  .print-contact-links {
+    display: block;
+    margin-top: 2mm;
+    color: var(--text-muted);
+    font-size: 7.5pt;
+    line-height: 1.35;
+  }
+
+  .print-contact-links p {
+    margin: 0.5mm 0;
+  }
+
+  .print-url {
+    display: inline;
+    color: var(--text-muted);
+    font-size: 7pt;
+    font-weight: 400;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+
+  .resume-section {
+    gap: 2mm;
+  }
+
+  .section-title {
+    font-size: 10.5pt;
+  }
+
+  .about-copy {
+    font-size: 8.5pt;
+    line-height: 1.55;
+  }
+
+  .entry-list {
+    gap: 2mm;
+  }
+
   .entry-card {
+    padding: 2.5mm 3mm;
+    border-radius: 2mm;
     break-inside: avoid;
+  }
+
+  .entry-title {
+    font-size: 9pt;
+  }
+
+  .entry-title a {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .entry-date {
+    font-size: 7.5pt;
+  }
+
+  .entry-subtitle,
+  .entry-summary {
+    font-size: 8pt;
+  }
+
+  .entry-subtitle {
+    margin-top: 1mm;
+  }
+
+  .entry-summary {
+    margin-top: 1.5mm;
+    line-height: 1.45;
+  }
+
+  .entry-badges {
+    gap: 1mm;
+    margin-top: 1.5mm;
+  }
+
+  .entry-badge,
+  .skill-badge {
+    font-size: 7pt;
+  }
+
+  .entry-badge {
+    padding: 0.75mm 1.5mm;
+  }
+
+  .skill-list {
+    gap: 1mm;
+  }
+
+  .skill-badge {
+    padding: 1mm 2mm;
   }
 }

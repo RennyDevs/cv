@@ -39,6 +39,7 @@ const { data }: Props = Astro.props;
                 >
                     <Localization />
                     <span>{data.location.text}</span>
+                    <span class="print-url">{data.location.link}</span>
                 </a>
             ) : null
         }
