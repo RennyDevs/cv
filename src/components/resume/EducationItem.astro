@@ -1,0 +1,38 @@
+---
+import type { Education } from "../../types";
+import { getDateYear } from "../../utils/date";
+
+interface Props {
+    education: Education;
+}
+
+const { education } = Astro.props;
+const startYear = getDateYear(education.startDate);
+const endYear = getDateYear(education.endDate);
+---
+
+<article class="entry-card">
+    <div class="entry-heading">
+        <h3 class="entry-title">
+            {
+                education.url ? (
+                    <a
+                        href={education.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {education.institution}
+                    </a>
+                ) : (
+                    education.institution
+                )
+            }
+        </h3>
+        <p class="entry-date">
+            <time datetime={startYear}>{startYear}</time>
+            {" – "}
+            <time datetime={endYear}>{endYear}</time>
+        </p>
+    </div>
+    <p class="entry-subtitle">{education.area}</p>
+</article>

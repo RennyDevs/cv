@@ -1,0 +1,66 @@
+<button
+    class="theme-toggle"
+    type="button"
+    data-theme-toggle
+    aria-label="Activar modo oscuro"
+    aria-pressed="false"
+>
+    <svg
+        class="theme-icon theme-icon--moon"
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+    </svg>
+    <svg
+        class="theme-icon theme-icon--sun"
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+    </svg>
+    <span class="theme-toggle-label" data-theme-label>Modo oscuro</span>
+</button>
+
+<script>
+    const themeToggle = document.querySelector<HTMLButtonElement>(
+        "[data-theme-toggle]",
+    );
+
+    if (themeToggle) {
+        const updateThemeButton = () => {
+            const isDark = document.documentElement.dataset.theme === "dark";
+            themeToggle.setAttribute("aria-pressed", String(isDark));
+            themeToggle.setAttribute(
+                "aria-label",
+                isDark ? "Activar modo claro" : "Activar modo oscuro",
+            );
+            const label = themeToggle.querySelector("[data-theme-label]");
+            if (label) {
+                label.textContent = isDark ? "Modo claro" : "Modo oscuro";
+            }
+        };
+
+        updateThemeButton();
+        themeToggle.addEventListener("click", () => {
+            const nextTheme =
+                document.documentElement.dataset.theme === "dark"
+                    ? "light"
+                    : "dark";
+            document.documentElement.dataset.theme = nextTheme;
+            localStorage.setItem("theme", nextTheme);
+            updateThemeButton();
+        });
+    }
+</script>

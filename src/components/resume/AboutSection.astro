@@ -1,0 +1,13 @@
+---
+import Section from "../ui/Section.astro";
+
+interface Props {
+    summary: string;
+}
+
+const { summary } = Astro.props;
+---
+
+<Section title="Sobre mí" id="sobre-mi">
+    <p class="about-copy">{summary}</p>
+</Section>

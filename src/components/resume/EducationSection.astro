@@ -1,0 +1,17 @@
+---
+import type { Education } from "../../types";
+import Section from "../ui/Section.astro";
+import EducationItem from "./EducationItem.astro";
+
+interface Props {
+    educations: Education[];
+}
+
+const { educations }: Props = Astro.props;
+---
+
+<Section title="Educación" id="educacion">
+    <div class="entry-list">
+        {educations.map((education) => <EducationItem education={education} />)}
+    </div>
+</Section>

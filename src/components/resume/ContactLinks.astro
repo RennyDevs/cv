@@ -1,7 +1,7 @@
 ---
-import Link from "./Link.astro";
-import { GitHubLogo, MailIcon, PhoneIcon } from "../../../images";
-import type { Contact } from "../../../types";
+import IconLink from "../ui/IconLink.astro";
+import { GitHubLogo, MailIcon, PhoneIcon } from "../../images";
+import type { Contact } from "../../types";
 
 interface Props {
     contact: Contact;
@@ -13,27 +13,33 @@ const { contact } = Astro.props;
 <nav class="contact-links" aria-label="Información de contacto">
     {
         contact.email ? (
-            <Link href={`mailto:${contact.email}`} label={`Enviar correo a ${contact.email}`}>
+            <IconLink
+                href={`mailto:${contact.email}`}
+                label={`Enviar correo a ${contact.email}`}
+            >
                 <MailIcon />
-            </Link>
+            </IconLink>
         ) : null
     }
     {
         contact.tel ? (
-            <Link href={`tel:${contact.tel}`} label={`Llamar a ${contact.tel}`}>
+            <IconLink
+                href={`tel:${contact.tel}`}
+                label={`Llamar a ${contact.tel}`}
+            >
                 <PhoneIcon />
-            </Link>
+            </IconLink>
         ) : null
     }
     {
         contact.socials.map((social) => (
-            <Link
+            <IconLink
                 href={social.url}
                 label={`Visitar perfil de ${social.name}`}
                 target="_blank"
             >
                 {social.name === "GitHub" ? <GitHubLogo /> : social.name}
-            </Link>
+            </IconLink>
         ))
     }
 </nav>

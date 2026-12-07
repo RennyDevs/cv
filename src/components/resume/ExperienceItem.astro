@@ -1,0 +1,54 @@
+---
+import type { Experience } from "../../types";
+import { getDateYear } from "../../utils/date";
+
+interface Props {
+    experience: Experience;
+}
+
+const { experience } = Astro.props;
+const startYear = getDateYear(experience.startDate);
+const endYear = experience.endDate
+    ? getDateYear(experience.endDate)
+    : "Actualidad";
+---
+
+<article class="entry-card">
+    <div class="entry-heading">
+        <h3 class="entry-title">
+            {
+                experience.url ? (
+                    <a
+                        href={experience.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {experience.name}
+                    </a>
+                ) : (
+                    experience.name
+                )
+            }
+        </h3>
+        <p class="entry-date">
+            <time datetime={startYear}>{startYear}</time>
+            {" – "}
+            {experience.endDate ? (
+                <time datetime={endYear}>{endYear}</time>
+            ) : (
+                <span>{endYear}</span>
+            )}
+        </p>
+    </div>
+    <p class="entry-subtitle">{experience.position}</p>
+    {
+        experience.highlights.length > 0 ? (
+            <ul class="entry-badges" aria-label="Áreas destacadas">
+                {experience.highlights.map((highlight) => (
+                    <li class="entry-badge">{highlight}</li>
+                ))}
+            </ul>
+        ) : null
+    }
+    <p class="entry-summary">{experience.summary}</p>
+</article>

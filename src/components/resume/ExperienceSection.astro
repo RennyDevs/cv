@@ -1,0 +1,17 @@
+---
+import type { Experience } from "../../types";
+import Section from "../ui/Section.astro";
+import ExperienceItem from "./ExperienceItem.astro";
+
+interface Props {
+    experiences: Experience[];
+}
+
+const { experiences }: Props = Astro.props;
+---
+
+<Section title="Experiencia" id="experiencia">
+    <div class="entry-list">
+        {experiences.map((experience) => <ExperienceItem experience={experience} />)}
+    </div>
+</Section>

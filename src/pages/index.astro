@@ -1,10 +1,11 @@
 ---
-import About from "../components/About.astro";
-import Education from "../components/Education.astro";
-import Experience from "../components/Experience.astro";
-import Hero from "../components/Hero/Index.astro";
+import AboutSection from "../components/resume/AboutSection.astro";
+import EducationSection from "../components/resume/EducationSection.astro";
+import ExperienceSection from "../components/resume/ExperienceSection.astro";
+import ProfileHeader from "../components/resume/ProfileHeader.astro";
 import Layout from "../layouts/Base.astro";
-import Skill from "../components/Skill.astro";
+import SkillsSection from "../components/resume/SkillsSection.astro";
+import ThemeToggle from "../components/ui/ThemeToggle.astro";
 import data from "../data/cv_esp.ts";
 ---
 
@@ -17,52 +18,20 @@ import data from "../data/cv_esp.ts";
                     <span class="brand-mark" aria-hidden="true">RS</span>
                     <span>Currículum</span>
                 </a>
-                <button
-                    class="theme-toggle"
-                    type="button"
-                    data-theme-toggle
-                    aria-label="Activar modo oscuro"
-                    aria-pressed="false"
-                >
-                    <svg
-                        class="theme-icon theme-icon--moon"
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    >
-                        <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
-                    </svg>
-                    <svg
-                        class="theme-icon theme-icon--sun"
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    >
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
-                    </svg>
-                    <span class="theme-toggle-label" data-theme-label
-                    >Modo oscuro</span>
-                </button>
+                <ThemeToggle />
             </header>
             <div class="resume-content" id="main-content">
-                <Hero data={data} />
-                {data.sumary ? <About sumary={data.sumary} /> : null}
+                <ProfileHeader data={data} />
+                {data.sumary ? <AboutSection summary={data.sumary} /> : null}
                 {data.experiences.length > 0 ? (
-                    <Experience experiences={data.experiences} />
+                    <ExperienceSection experiences={data.experiences} />
                 ) : null}
                 {data.educations.length > 0 ? (
-                    <Education educations={data.educations} />
+                    <EducationSection educations={data.educations} />
                 ) : null}
-                {data.skills.length > 0 ? <Skill skills={data.skills} /> : null}
+                {data.skills.length > 0 ? (
+                    <SkillsSection skills={data.skills} />
+                ) : null}
             </div>
         </div>
     </main>

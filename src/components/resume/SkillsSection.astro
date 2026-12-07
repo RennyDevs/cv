@@ -1,0 +1,16 @@
+---
+import type { Skill } from "../../types";
+import Section from "../ui/Section.astro";
+
+interface Props {
+    skills: Skill[];
+}
+
+const { skills }: Props = Astro.props;
+---
+
+<Section title="Competencias" id="competencias">
+    <ul class="skill-list">
+        {skills.map((skill) => <li class="skill-badge">{skill.name}</li>)}
+    </ul>
+</Section>

@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import Links from "./partials/Links.astro";
+import ContactLinks from "./ContactLinks.astro";
 import Localization from "../../images/icons/localization.astro";
 import type { CV } from "../../types";
 
@@ -42,6 +42,6 @@ const { data }: Props = Astro.props;
                 </a>
             ) : null
         }
-        <Links contact={data.contact} />
+        <ContactLinks contact={data.contact} />
     </div>
 </header>
